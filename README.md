@@ -96,6 +96,8 @@ EditorView(draft: $draft)
     .flowInteractiveDismissDisabled(draft.hasChanges)
 ```
 
+The modifier also works on a view pushed inside a flow destination's `NavigationStack`. Any visible view that passes `true` keeps that flow destination from being dismissed; passing `false` elsewhere does not override it. Popping the navigation destination removes its restriction.
+
 ## Returning to a link
 
 A dismissal zooms back into the flow link wherever it is *now*, not where it was when it was activated. If the layout changed while the destination was presented, because the device rotated or an iPhone Duo was opened or folded, the destination returns to the link's new position and size.
