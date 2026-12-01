@@ -340,6 +340,7 @@ public struct FlowStack<Root: View, Overlay: View>: View {
                         destination.content(element.value)
                             .onAppear { linkContexts.setScrollProxy(proxy, forLevel: element.index + 1) }
                     }
+                    .modifier(FlowInteractiveDismissScope())
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
                     .id(element.hashValue)
                     .transition(.flowTransition(with: element.context, source: element.source, value: AnyHashable(element.value), level: element.index))
